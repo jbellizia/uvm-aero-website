@@ -47,7 +47,6 @@ jobs:
             --exclude '.env' \
             --exclude '__pycache__/' \
             --exclude '*.pyc' \
-            --exclude 'data/donations.json' \
             -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
             backend/ "$SSH_USER@$SSH_HOST:$TARGET_ROOT/backend/"
 
