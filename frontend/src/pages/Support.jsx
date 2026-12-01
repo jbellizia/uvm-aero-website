@@ -50,7 +50,8 @@ export default function Support() {
   }, []);
 
   const cash = donationData ? donationData.donations.filter((d) => d.method !== 'in-kind') : [];
-  const total = cash.reduce((sum, d) => sum + d.amount, 0);
+  // An explicit "raised" in donations.json overrides the sum of the itemized donations.
+  const total = donationData?.raised ?? cash.reduce((sum, d) => sum + d.amount, 0);
   const goal = donationData?.goal ?? 0;
   const pct = goal ? Math.min(100, Math.round((total / goal) * 100)) : 0;
 
@@ -88,24 +89,18 @@ export default function Support() {
               and the trip to compete at Formula Hybrid+Electric.
             </p>
             <p className="text-background/60 leading-relaxed">AERO is a UVM student club, not a separate nonprofit.</p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 border border-background/20 mt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 border border-background/20 mt-8">
               <div className="py-6 px-4 text-center border-b sm:border-b-0 sm:border-r border-background/20">
                 <div className="font-black text-background font-display" style={{ fontSize: '1.5rem', lineHeight: 1.3 }}>
                   {donationData ? formatMoney(total) : '—'}
                 </div>
                 <div className="text-background/50 text-xs tracking-widest mt-1">RAISED</div>
               </div>
-              <div className="py-6 px-4 text-center border-b sm:border-b-0 sm:border-r border-background/20">
+              <div className="py-6 px-4 text-center">
                 <div className="font-black text-background font-display" style={{ fontSize: '1.5rem', lineHeight: 1.3 }}>
                   {donationData ? formatMoney(goal) : '—'}
                 </div>
                 <div className="text-background/50 text-xs tracking-widest mt-1">GOAL</div>
-              </div>
-              <div className="py-6 px-4 text-center">
-                <div className="font-black text-background font-display" style={{ fontSize: '1.5rem', lineHeight: 1.3 }}>
-                  {donationData ? cash.length : '—'}
-                </div>
-                <div className="text-background/50 text-xs tracking-widest mt-1">DONORS</div>
               </div>
             </div>
           </div>
