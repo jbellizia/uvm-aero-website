@@ -24,8 +24,10 @@
     width: max-content;
     will-change: transform;
 }
+/* Pause on hover, or while a logo has keyboard focus. :focus-visible skips mouse
+   clicks, so a clicked logo doesn't leave the carousel stuck paused. */
 .marquee-track:hover,
-.marquee-track:focus-within {
+.marquee-track:has(:focus-visible) {
     animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
